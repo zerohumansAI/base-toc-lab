@@ -1,0 +1,14 @@
+name: gate
+on:
+  push:
+    branches:
+      - 'mergify/merge-queue/**'
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: base toc gate
+        run: |
+          sleep 50
+          if [ -f base2.txt ]; then echo "COMBINATION FAIL"; exit 1; fi
+          echo ok
